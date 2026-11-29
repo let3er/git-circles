@@ -19,14 +19,15 @@ class Circles(QMainWindow):
         d = randint(20, 150)
         x = randint(0, self.width() - d)
         y = randint(0, self.height() - d)
-        self.circles.append((x, y, d))
+        color = QColor(randint(0, 255), randint(0, 255), randint(0, 255))
+        self.circles.append((x, y, d, color))
         self.update()  # просим Qt перерисовать окно
 
     def paintEvent(self, event):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        painter.setPen(QPen(QColor("yellow"), 4))
-        for x, y, d in self.circles:
+        for x, y, d, color in self.circles:
+            painter.setPen(QPen(color, 4))
             painter.drawEllipse(x, y, d, d)
 
 
